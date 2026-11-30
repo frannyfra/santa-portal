@@ -1,0 +1,108 @@
+{# What needs attention: Santa's departments, one a day through December. The selected card
+   grows, and its department's report shows underneath. Every card is a plain link (?day=3),
+   so it works without JavaScript; static/app.js makes the switch instant.
+   (Behind the scenes each department is one bug day: day_01, day_02...) The portal only
+   reports what's broken, as Santa sees it; how to fix it is on twelvebugs.dev. #}
+{% from "illustrations/macros.html" import picture %}
+{% include "illustrations/sprite.html" %}
+<section id="departments" class="challenges" aria-labelledby="departments-title">
+  <div class="section-head">
+    <div>
+      <p class="kicker">North Pole departments</p>
+      <h2 id="departments-title">What needs attention</h2>
+    </div>
+    <div class="stepper">
+      <span class="stepper-count" data-day-count>{{ departments[selected - 1].name }}</span>
+      <button type="button" class="round-button" data-step="-1" aria-label="Previous department"><i data-lucide="chevron-left"></i></button>
+      <button type="button" class="round-button round-button-dark" data-step="1" aria-label="Next department"><i data-lucide="chevron-right"></i></button>
+    </div>
+  </div>
+
+  <div class="day-strip" data-day-strip>
+    {% for d in departments %}
+      {% set parts_fixed = fixed.get(d.day, {}) %}
+      {% set all_fixed = d.open and parts_fixed and parts_fixed.values() | select | list | length == d.parts | length %}
+      {% if all_fixed %}{% set status, tone = "All fixed", "fixed" %}
+      {% elif d.number == today %}{% set status, tone = "Needs you tonight", "today" %}
+      {% elif d.open %}{% set status, tone = "Open", "open" %}
+      {% else %}{% set status, tone = "Opens " ~ d.opens_on.day ~ " Dec", "locked" %}{% endif %}
+      {# The card is a div: a link covering it picks the day, and on the picked card a real
+         button opens the department's page (a link can't sit inside another link). #}
+      <div class="day-card{{ ' is-selected' if d.number == selected }}{{ ' is-locked' if not d.open }}"
+           data-day-card="{{ d.number }}" data-day-name="{{ d.name }}">
+        <a href="?day={{ d.number }}#departments" class="day-card-pick" data-day-pick="{{ d.number }}"
+           aria-label="{{ d.name }}, {{ d.opens_on.day }} December: {{ status }}"></a>
+        <span class="day-badge">{{ d.opens_on.day }}</span>
+        <span class="day-card-text">
+          <span class="day-date">{{ d.opens_on.strftime("%A") }}</span>
+          <span class="day-name">{{ d.name }}</span>
+        </span>
+        {{ picture(d, "day-art") }}
+        <span class="day-card-foot">
+          <span class="status status-{{ tone }}{{ ' has-go' if d.open and d.page }}">{{ status }}</span>
+          {% if d.open and d.page %}
+            <a class="day-go" href="{{ url_for(d.page) }}">Open <i data-lucide="arrow-right"></i></a>
+          {% endif %}
+        </span>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="dots" aria-hidden="true">
+    {% for d in departments %}
+      <span class="dot {{ 'is-selected' if d.number == selected }} {{ 'is-today' if d.number == today }} {{ 'is-locked' if not d.open }}" data-day-dot="{{ d.number }}"></span>
+    {% endfor %}
+  </div>
+
+  {% for d in departments %}
+    <article class="day-detail" data-day-detail="{{ d.number }}" {% if d.number != selected %}hidden{% endif %} aria-labelledby="day-title-{{ d.number }}">
+      <div class="gift-tile">
+        {# The department's picture, breaking out of the top of its tile (a present until it opens). #}
+        {{ picture(d, "gift") }}
+      </div>
+
+      <div class="day-detail-text">
+        <p class="kicker">
+          {% if d.number == today %}Needs you tonight · {{ d.name }}
+          {% elif d.open and d.opens_on <= now.date() %}{{ d.name }} · since {{ d.opens_on.strftime("%a") }} {{ d.opens_on.day }} Dec
+          {% else %}{{ d.name }} · opens {{ d.opens_on.strftime("%a") }} {{ d.opens_on.day }} Dec{% endif %}
+        </p>
+        <h2 id="day-title-{{ d.number }}" class="day-title">{{ d.title }}<em>{{ d.em }}</em></h2>
+        <p class="day-text">{{ d.text }}</p>
+        {# The department's fault report: what's broken, never how to fix it. A part turns gold
+           once its tests pass (santa_portal/checks.py runs them). #}
+        {% set parts_fixed = fixed.get(d.day, {}) %}
+        {% set broken = d.parts | length - parts_fixed.values() | select | list | length %}
+        {% if d.open %}
+          {% if broken == 0 %}
+            <p class="faults-head is-fixed"><i data-lucide="sparkles"></i> All fixed. Santa's grateful.</p>
+          {% else %}
+            <p class="faults-head"><i data-lucide="triangle-alert"></i> {{ broken }} {{ "bug" if broken == 1 else "bugs" }} detected</p>
+          {% endif %}
+        {% endif %}
+        <ol class="parts">
+          {% for part in d.parts %}
+            {% set is_fixed = parts_fixed.get(loop.index) %}
+            <li class="part {{ 'is-locked' if not d.open else 'is-fixed' if is_fixed else 'is-broken' }}">
+              <span class="part-badge">{% if d.open and is_fixed %}<i data-lucide="check"></i>{% else %}{{ loop.index }}{% endif %}</span>
+              <span class="part-name">{{ part }}</span>
+              {% if d.open and is_fixed %}
+                <span class="fault fault-fixed">Fixed</span>
+              {% elif d.open %}
+                <span class="fault">Broken</span>
+              {% else %}
+                <span class="part-note">Opens {{ d.opens_on.day }} Dec</span>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ol>
+        {% if d.open and broken %}
+          <a class="brief-link" href="{{ brief_url.format(day=d.number) }}" target="_blank" rel="noopener">How to fix it: the brief on twelvebugs.dev <i data-lucide="arrow-up-right"></i></a>
+        {% endif %}
+        {% if d.open and d.page %}
+          <a class="text-link" href="{{ url_for(d.page) }}">Go to {{ d.name }} <i data-lucide="arrow-right"></i></a>
+        {% endif %}
+      </div>
+    </article>
+  {% endfor %}
+</section>

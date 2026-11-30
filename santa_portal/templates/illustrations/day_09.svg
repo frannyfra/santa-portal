@@ -1,0 +1,18 @@
+{# 9 Time zones: a globe on its stand, with a clock. #}
+<symbol id="art-day_09" viewBox="0 0 240 240">
+  <circle cx="120" cy="124" r="96" fill="#ead8bf" />
+  <rect x="96" y="194" width="48" height="10" rx="5" fill="#7f1d1d" />
+  <rect x="116" y="180" width="8" height="16" fill="#8a5a00" />
+  <path d="M58 70 A72 72 0 0 0 150 186" fill="none" stroke="#e0a83a" stroke-width="7" stroke-linecap="round" />
+  <circle cx="116" cy="118" r="60" fill="#fbf3e4" />
+  <path d="M80 86 c14 -10 30 -6 34 4 c4 10 -6 14 -2 24 c4 10 -10 18 -20 12 c-10 -6 -6 -16 -14 -22 c-6 -4 -4 -12 2 -18 Z" fill="#1f7a4d" />
+  <path d="M128 76 c12 -2 24 4 30 14 c-8 4 -18 0 -22 8 c-4 6 -12 2 -12 -6 c0 -6 -2 -12 4 -16 Z" fill="#1f7a4d" />
+  <path d="M134 120 c10 -4 22 2 22 14 c0 12 -12 22 -20 32 c-6 -8 -4 -18 -8 -26 c-2 -8 0 -16 6 -20 Z" fill="#1f7a4d" />
+  <path d="M116 58 C96 80 96 156 116 178 M116 58 C136 80 136 156 116 178 M56 118 H176" fill="none" stroke="#e3d3b8" stroke-width="2" />
+  <circle cx="172" cy="170" r="27" fill="#b91c1c" />
+  <circle cx="172" cy="170" r="20" fill="#fbf3e4" />
+  <path d="M172 170 V156 M172 170 L182 176" stroke="#1c1917" stroke-width="3" stroke-linecap="round" />
+  <circle cx="172" cy="170" r="2.5" fill="#1c1917" />
+  <circle class="sparkle" cx="190" cy="74" r="4" fill="#14432a" />
+  <path class="sparkle" d="M40 150 h10 M45 145 v10" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+</symbol>

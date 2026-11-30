@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Santa portal{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Montserrat:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    {% set here = request.endpoint %}
+    {# While the time machine is on, say so on every page, so nobody forgets they've time-travelled. #}
+    {% if pretend %}
+      <form class="time-banner" method="post" action="{{ url_for('portal.time_machine') }}">
+        <span>🕰 Pretending it's {{ pretend.strftime("%A") }} {{ pretend.day }} {{ pretend.strftime("%B %Y") }}, {{ pretend.strftime("%H:%M") }}.</span>
+        <button name="when" value="">Back to now</button>
+      </form>
+    {% endif %}
+    {# On the home page the masthead floats over the hero ("masthead-overlay"). #}
+    <header class="masthead {% block masthead_class %}{% endblock %}">
+      <div class="container masthead-inner">
+        <a href="{{ url_for('portal.home') }}" class="wordmark">Santa <em>portal</em></a>
+        <nav class="nav" aria-label="Main">
+          <a href="{{ url_for('portal.home') }}" {% if here == 'portal.home' %}aria-current="page"{% endif %}>Today</a>
+          <a href="{{ url_for('portal.home') }}#departments">Departments</a>
+          <a href="{{ url_for('portal.route') }}" {% if here == 'portal.route' %}aria-current="page"{% endif %}>Route</a>
+          {% if elf_name %}
+            <span class="elf" title="Signed in at the front desk">
+              <span class="elf-badge">{{ elf_name[0] | upper }}</span>
+              <span class="elf-name">Elf {{ elf_name }}</span>
+            </span>
+          {% else %}
+            <span class="elf elf-unknown" title="Sign in: put your elf name in day_01/elf.py">
+              <span class="elf-badge">?</span>
+              <span class="elf-name">Not signed in</span>
+            </span>
+          {% endif %}
+        </nav>
+      </div>
+    </header>
+
+    {# A full-width hero, edge to edge (only the home page has one). #}
+    {% block hero %}{% endblock %}
+
+    <div class="container">
+      <main class="page">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+
+    {# The calm close on every page: a rule, the links, and the name, huge, exactly as wide as the column. #}
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-rule">
+          <span>Twelve Bugs of Christmas</span>
+          <span class="footer-line"></span>
+          <span>Stuck? <a href="https://twelvebugs.dev/?from=portal" target="_blank" rel="noopener">twelvebugs.dev</a></span>
+        </div>
+        {# The time machine: show the portal as if it were any moment, e.g. Christmas Eve. #}
+        <form class="time-machine" method="post" action="{{ url_for('portal.time_machine') }}">
+          <label for="time-machine-when">🕰 Pretend it's</label>
+          <input id="time-machine-when" type="datetime-local" name="when" required
+                 value="{{ pretend.strftime('%Y-%m-%dT%H:%M') if pretend else '' }}">
+          <button>Go</button>
+        </form>
+        {% if pretend %}
+          <form class="time-machine-back" method="post" action="{{ url_for('portal.time_machine') }}">
+            <button name="when" value="">Back to now</button>
+          </form>
+        {% endif %}
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="{{ url_for('portal.home') }}">Today</a>
+          <a href="{{ url_for('portal.home') }}#departments">Departments</a>
+          <a href="{{ url_for('portal.route') }}">Route</a>
+        </nav>
+        <div class="footer-mark">
+          <p class="footer-wordmark" aria-hidden="true">Santa <em>portal</em></p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@1.49.0/dist/umd/lucide.min.js"></script>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

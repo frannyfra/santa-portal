@@ -1,0 +1,14 @@
+{# 11 Chimneys: a snowy roof, a brick chimney and a stocking. #}
+<symbol id="art-day_11" viewBox="0 0 240 240">
+  <circle cx="120" cy="124" r="96" fill="#ead8bf" />
+  <rect x="142" y="96" width="38" height="74" fill="#b91c1c" />
+  <path d="M142 112 h38 M142 128 h38 M142 144 h38 M161 96 v16 M152 112 v16 M170 112 v16 M161 128 v16" stroke="#991b1b" stroke-width="2" />
+  <rect x="136" y="86" width="50" height="14" rx="6" fill="#fffaf2" />
+  <path d="M26 200 L120 136 L214 200 Z" fill="#7f1d1d" />
+  <path d="M30 198 L120 138 L210 198" fill="none" stroke="#fffaf2" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M150 100 V124 C150 134 158 140 168 136 L180 131 C186 128 184 120 177 122 L166 125 V100 Z" fill="#14432a" />
+  <rect x="146" y="98" width="24" height="9" rx="3" fill="#fbf3e4" />
+  <circle cx="58" cy="78" r="3" fill="#fbf3e4" />
+  <circle class="sparkle" cx="82" cy="58" r="4" fill="#14432a" />
+  <path class="sparkle" d="M196 66 h10 M201 61 v10" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+</symbol>

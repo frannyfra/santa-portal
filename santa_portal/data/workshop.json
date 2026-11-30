@@ -1,0 +1,7 @@
+[
+  {"toy": "Teddy bears", "made": 8200, "target": 10000},
+  {"toy": "Train sets", "made": 3100, "target": 6000},
+  {"toy": "Skipping ropes", "made": 9400, "target": 9000},
+  {"toy": "Science kits", "made": 2600, "target": 5000},
+  {"toy": "Board games", "made": 7300, "target": 8000}
+]

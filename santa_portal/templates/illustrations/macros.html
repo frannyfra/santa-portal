@@ -1,0 +1,15 @@
+{# A department's picture once it's open; until then, a present with its date on the tag.
+   Needs illustrations/sprite.html on the page. #}
+{% macro picture(d, class) %}
+  <svg class="{{ class }}" viewBox="0 0 240 240" aria-hidden="true">
+    {% if d.open %}
+      <use href="#art-{{ d.day }}" width="240" height="240" />
+    {% else %}
+      <use href="#present" width="240" height="240" />
+      <g transform="rotate(10 181 168)">
+        <text x="181" y="170" text-anchor="middle" class="tag-number">{{ d.opens_on.day }}</text>
+        <text x="181" y="180" text-anchor="middle" class="tag-label">DEC</text>
+      </g>
+    {% endif %}
+  </svg>
+{% endmacro %}

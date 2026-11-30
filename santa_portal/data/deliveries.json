@@ -1,0 +1,18 @@
+[
+  {"city": "Kiritimati", "country": "Kiribati", "lat": 1.87, "lon": -157.43, "timezone": "Pacific/Kiritimati", "presents": 3200, "kg": 2100},
+  {"city": "Auckland", "country": "New Zealand", "lat": -36.85, "lon": 174.76, "timezone": "Pacific/Auckland", "presents": 48000, "kg": 31000},
+  {"city": "Sydney", "country": "Australia", "lat": -33.87, "lon": 151.21, "timezone": "Australia/Sydney", "presents": 91000, "kg": 59000},
+  {"city": "Tokyo", "country": "Japan", "lat": 35.68, "lon": 139.69, "timezone": "Asia/Tokyo", "presents": 120000, "kg": 78000},
+  {"city": "Shanghai", "country": "China", "lat": 31.23, "lon": 121.47, "timezone": "Asia/Shanghai", "presents": 134000, "kg": 87000},
+  {"city": "Delhi", "country": "India", "lat": 28.61, "lon": 77.21, "timezone": "Asia/Kolkata", "presents": 128000, "kg": 83000},
+  {"city": "Dubai", "country": "UAE", "lat": 25.2, "lon": 55.27, "timezone": "Asia/Dubai", "presents": 41000, "kg": 27000},
+  {"city": "Nairobi", "country": "Kenya", "lat": -1.29, "lon": 36.82, "timezone": "Africa/Nairobi", "presents": 52000, "kg": 34000},
+  {"city": "Paris", "country": "France", "lat": 48.86, "lon": 2.35, "timezone": "Europe/Paris", "presents": 76000, "kg": 49000},
+  {"city": "London", "country": "UK", "lat": 51.51, "lon": -0.13, "timezone": "Europe/London", "presents": 83000, "kg": 54000},
+  {"city": "Reykjavik", "country": "Iceland", "lat": 64.15, "lon": -21.94, "timezone": "Atlantic/Reykjavik", "presents": 9000, "kg": 6000},
+  {"city": "Rio de Janeiro", "country": "Brazil", "lat": -22.91, "lon": -43.17, "timezone": "America/Sao_Paulo", "presents": 88000, "kg": 57000},
+  {"city": "New York", "country": "USA", "lat": 40.71, "lon": -74.01, "timezone": "America/New_York", "presents": 110000, "kg": 71000},
+  {"city": "Chicago", "country": "USA", "lat": 41.88, "lon": -87.63, "timezone": "America/Chicago", "presents": 67000, "kg": 43000},
+  {"city": "Los Angeles", "country": "USA", "lat": 34.05, "lon": -118.24, "timezone": "America/Los_Angeles", "presents": 95000, "kg": 62000},
+  {"city": "Honolulu", "country": "USA", "lat": 21.31, "lon": -157.86, "timezone": "Pacific/Honolulu", "presents": 12000, "kg": 8000}
+]

@@ -1,0 +1,17 @@
+{# 12 Takeoff: the sleigh lifting off, a present on board. #}
+<symbol id="art-day_12" viewBox="0 0 240 240">
+  <circle cx="120" cy="124" r="96" fill="#ead8bf" />
+  <path d="M30 196 C60 186 80 182 96 172" fill="none" stroke="#b91c1c" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10" />
+  <g transform="rotate(-14 120 150)">
+    <rect x="112" y="98" width="30" height="26" rx="3" fill="#14432a" />
+    <rect x="124" y="98" width="6" height="26" fill="#f2c14e" />
+    <path d="M56 140 C56 112 70 104 84 104 L94 104 L102 124 L172 124 C182 124 186 132 184 142 C180 158 166 164 150 164 L82 164 C66 164 56 156 56 140 Z" fill="#b91c1c" />
+    <path d="M60 146 H180" stroke="#f2c14e" stroke-width="5" stroke-linecap="round" />
+    <path d="M88 164 V180 M150 164 V180" stroke="#e0a83a" stroke-width="5" stroke-linecap="round" />
+    <path d="M46 180 H172 C188 180 196 170 194 160" fill="none" stroke="#e0a83a" stroke-width="6" stroke-linecap="round" />
+  </g>
+  <circle class="sparkle" cx="186" cy="70" r="4" fill="#f2c14e" />
+  <path class="sparkle" d="M60 66 h12 M66 60 v12" stroke="#e0a83a" stroke-width="3" stroke-linecap="round" />
+  <circle class="sparkle" cx="104" cy="56" r="3" fill="#14432a" />
+  <path class="sparkle" d="M196 118 h10 M201 113 v10" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+</symbol>

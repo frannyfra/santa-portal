@@ -1,0 +1,14 @@
+<section class="notes" aria-labelledby="notes-title">
+  <h2 id="notes-title">Around the North Pole</h2>
+  <ul>
+    {% for note in data.notes %}
+      <li>
+        <span class="note-icon tone-{{ note.tone }}"><i data-lucide="{{ note.icon }}"></i></span>
+        <div>
+          <p class="note-title">{{ note.title }}</p>
+          <p>{{ note.text }}</p>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

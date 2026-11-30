@@ -1,0 +1,37 @@
+{% set nm = data.next_midnight %}
+<article class="journey">
+  <div class="journey-head">
+    <div>
+      <h2>The route</h2>
+      <p class="journey-sub">{{ data.stops | length }} stops, east to west, each at midnight local time.</p>
+    </div>
+    <div class="next">
+      <p class="next-label">Next midnight</p>
+      <p class="next-city">{{ nm.stop.city }}</p>
+      <p class="next-time">in {{ nm.hours }}h {{ nm.minutes }}m</p>
+    </div>
+  </div>
+  <svg class="map" viewBox="0 0 360 180" role="img"
+       aria-label="Map of {{ data.stops | length }} delivery stops. The next midnight is in {{ nm.stop.city }}.">
+    <g class="land">
+      {% for x, y in data.land %}<circle cx="{{ x }}" cy="{{ y }}" r="0.9" />{% endfor %}
+    </g>
+    {# The route, stop to stop. A hop across the date line is skipped so it doesn't streak across the map. #}
+    {% for stop in data.stops[:-1] %}
+      {% set a = stop.point %}{% set b = data.stops[loop.index].point %}
+      {% if (a[0] - b[0]) | abs < 180 %}
+        <line class="route" x1="{{ a[0] }}" y1="{{ a[1] }}" x2="{{ b[0] }}" y2="{{ b[1] }}" />
+      {% endif %}
+    {% endfor %}
+    <line class="midnight" x1="{{ data.midnight_x }}" y1="0" x2="{{ data.midnight_x }}" y2="180" />
+    {% for stop in data.stops %}
+      {% set next = stop.city == nm.stop.city %}
+      <g class="stop {{ 'is-next' if next }}">
+        <title>{{ stop.city }}: {{ stop.presents | thousands }} presents, {{ stop.local.strftime("%H:%M") }} there now</title>
+        {% if next %}<circle class="pulse" cx="{{ stop.point[0] }}" cy="{{ stop.point[1] }}" r="5" />{% endif %}
+        <circle class="dot" cx="{{ stop.point[0] }}" cy="{{ stop.point[1] }}" r="2.2" />
+      </g>
+    {% endfor %}
+  </svg>
+  <p class="journey-key"><span class="key-line"></span> where it's midnight right now</p>
+</article>

@@ -1,0 +1,20 @@
+{# 8 Weather: a snow cloud and a windsock. #}
+<symbol id="art-day_08" viewBox="0 0 240 240">
+  <circle cx="120" cy="124" r="96" fill="#ead8bf" />
+  <rect x="58" y="104" width="6" height="94" rx="3" fill="#8a5a00" />
+  <path d="M64 108 L108 114 L108 128 L64 134 Z" fill="#fbf3e4" />
+  <path d="M64 108 L79 110 L79 132 L64 134 Z" fill="#b91c1c" />
+  <path d="M94 112 L108 114 L108 128 L94 130 Z" fill="#b91c1c" />
+  <rect x="86" y="96" width="112" height="40" rx="20" fill="#e6dccb" />
+  <circle cx="116" cy="94" r="28" fill="#fffaf2" />
+  <circle cx="152" cy="84" r="34" fill="#fffaf2" />
+  <circle cx="182" cy="104" r="22" fill="#fffaf2" />
+  <rect x="88" y="92" width="114" height="36" rx="18" fill="#fffaf2" />
+  <g stroke="#7fa3bb" stroke-width="3" stroke-linecap="round">
+    <path d="M118 156 v18 M110 160 l16 10 M110 170 l16 -10" />
+    <path d="M158 168 v16 M151 172 l14 8 M151 180 l14 -8" />
+    <path d="M140 196 v12 M135 199 l10 6 M135 205 l10 -6" />
+  </g>
+  <path class="sparkle" d="M186 156 h10 M191 151 v10" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+  <circle class="sparkle" cx="62" cy="76" r="4" fill="#14432a" />
+</symbol>

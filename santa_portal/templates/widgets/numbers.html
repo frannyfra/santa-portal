@@ -1,0 +1,7 @@
+{% set nm = data.next_midnight %}
+<section class="numbers" aria-label="The North Pole tonight">
+  <div><p class="number">{{ nm.stop.city }}</p><p class="number-label">next midnight, in {{ nm.hours }}h {{ nm.minutes }}m</p></div>
+  <div><p class="number">{{ "%.2f" | format(data.sleigh.presents / 1000000) }}m</p><p class="number-label">presents to deliver</p></div>
+  <div><p class="number">{{ data.stops | length }}</p><p class="number-label">stops, chasing midnight</p></div>
+  <div><p class="number">{{ data.reindeer_ready }} of {{ data.reindeer | length }}</p><p class="number-label">reindeer ready</p></div>
+</section>

@@ -1,0 +1,11 @@
+[
+  {"name": "Rudolph", "status": "ready", "energy": 100, "role": "Lead (nose lights the way)"},
+  {"name": "Dasher", "status": "ready", "energy": 96, "role": "Front left"},
+  {"name": "Dancer", "status": "ready", "energy": 91, "role": "Front right"},
+  {"name": "Prancer", "status": "resting", "energy": 64, "role": "Middle left"},
+  {"name": "Vixen", "status": "ready", "energy": 88, "role": "Middle right"},
+  {"name": "Comet", "status": "ready", "energy": 93, "role": "Middle left"},
+  {"name": "Cupid", "status": "vet", "energy": 41, "role": "Middle right"},
+  {"name": "Donner", "status": "ready", "energy": 97, "role": "Back left"},
+  {"name": "Blitzen", "status": "ready", "energy": 90, "role": "Back right"}
+]

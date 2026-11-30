@@ -1,0 +1,15 @@
+# Runs the Twelve Bugs checks on every push, so your progress on twelvebugs.dev updates.
+# The checks themselves live in twelve-bugs/checks (please don't edit this file).
+name: Checks
+
+on: push
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  checks:
+    # Only in forks: the original repo has no one to report progress for.
+    if: github.repository_owner != 'twelve-bugs'
+    uses: twelve-bugs/checks/.github/workflows/check.yml@main

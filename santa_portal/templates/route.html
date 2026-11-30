@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Route · Santa portal{% endblock %}
+{% block content %}
+  <section class="page-head">
+    <p class="kicker">Christmas Eve</p>
+    <h1>Tonight's <em>journey.</em></h1>
+    <p class="lead">Santa flies east to west, reaching every stop at midnight local time.</p>
+  </section>
+  <div class="lower">
+    {% include "widgets/journey.html" %}
+    {% include "widgets/notes.html" %}
+  </div>
+{% endblock %}

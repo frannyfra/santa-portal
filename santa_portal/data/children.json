@@ -1,0 +1,16 @@
+[
+  {"first": "Ada", "last": "Lovelace", "score": 61},
+  {"first": "Tomi", "last": "Okafor", "score": 74},
+  {"first": "Cy", "last": "Mensah", "score": 92},
+  {"first": "Eve", "last": "de la Cruz", "score": 50},
+  {"first": "Dot", "last": "Price", "score": 0},
+  {"first": "Bo", "last": "Andersen", "score": 74},
+  {"first": "Gus", "last": "Hughes", "score": null},
+  {"first": "Ama", "last": "Okafor", "score": 88},
+  {"first": "Hal", "last": "Brooks", "score": 49},
+  {"first": "Lotte", "last": "van Dijk", "score": 57},
+  {"first": "Jo", "last": "Fraser", "score": 33},
+  {"first": "Nia", "last": "Kowalski", "score": 81},
+  {"first": "Max", "last": "Turner", "score": 12},
+  {"first": "Pip", "last": "Ellis", "score": null}
+]

@@ -1,0 +1,160 @@
+{# The hero: a Christmas-card scene with Santa's December as stops along a winding path,
+   one department a night.
+   Its sky ("sky-morning", "sky-afternoon" or "sky-evening") follows Santa's
+   greeting, so fixing day 1 changes the whole card. #}
+{% set chosen = departments[selected - 1] %}
+<section id="hero" class="hero sky-{{ sky }}" data-takeoff="{{ data.countdown.takeoff_iso }}">
+  <div class="scene" aria-hidden="true">
+    {# Gentle snowfall: each flake starts at its own place and falls at its own speed. #}
+    <div class="snowfall">
+      {% for left, size, duration, delay in [(4,3,14,0),(11,2,18,6),(19,4,16,2),(27,2,20,9),(34,3,15,4),(42,2,19,11),(49,4,17,1),(57,3,21,7),(64,2,16,3),(72,4,18,10),(79,2,15,5),(86,3,20,8),(93,2,17,12),(97,3,19,2)] %}
+        <span style="left: {{ left }}%; width: {{ size }}px; height: {{ size }}px; animation-duration: {{ duration }}s; animation-delay: -{{ delay }}s"></span>
+      {% endfor %}
+    </div>
+
+    {# The sun, moon and clouds don't scale with the picture: like the text, they sit a fixed
+       distance from the middle of the page, so they stay between the headline and the card
+       on every screen. They're drawn behind the hills, so the morning sun rises from behind them. #}
+    <svg class="sky-bodies" viewBox="0 0 700 320" width="700" height="320">
+      <defs>
+        <radialGradient id="glow-dawn"><stop offset="0.3" stop-color="#ffc49a" stop-opacity="0.5" /><stop offset="1" stop-color="#ffc49a" stop-opacity="0" /></radialGradient>
+        <radialGradient id="glow-warm"><stop offset="0.35" stop-color="#ffd98a" stop-opacity="0.45" /><stop offset="1" stop-color="#ffd98a" stop-opacity="0" /></radialGradient>
+        <radialGradient id="glow-cool"><stop offset="0.4" stop-color="#fbf3e4" stop-opacity="0.3" /><stop offset="1" stop-color="#fbf3e4" stop-opacity="0" /></radialGradient>
+        <linearGradient id="sun-dawn" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff1d6" /><stop offset="1" stop-color="#ffb08a" /></linearGradient>
+      </defs>
+
+      {# Morning: a big, soft, peachy sun, low and half behind the hills. #}
+      <g class="only-morning">
+        <circle class="sun-glow-dawn" cx="490" cy="272" r="170" />
+        <circle class="sun-dawn" cx="490" cy="272" r="56" />
+      </g>
+
+      {# Afternoon: a smaller, brighter sun high up, with soft halos, and a couple of clouds. #}
+      <g class="only-afternoon">
+        <circle class="sun-glow" cx="490" cy="190" r="110" />
+        <circle class="sun-halo" cx="490" cy="190" r="62" />
+        <circle class="sun-halo" cx="490" cy="190" r="46" />
+        <circle class="sun" cx="490" cy="190" r="30" />
+        <g class="cloud cloud-small"><rect x="230" y="262" width="104" height="24" rx="12" /><circle cx="264" cy="262" r="17" /><circle cx="296" cy="257" r="21" /></g>
+        <g class="cloud"><rect x="560" y="272" width="130" height="28" rx="14" /><circle cx="598" cy="272" r="19" /><circle cx="638" cy="267" r="25" /></g>
+      </g>
+
+      {# Evening: a full moon, craters and all. #}
+      <g class="only-evening">
+        <circle class="moon-glow" cx="490" cy="205" r="90" />
+        <circle class="moon" cx="490" cy="205" r="34" />
+        <g class="craters"><circle cx="478" cy="195" r="7" /><circle cx="503" cy="213" r="4.8" /><circle cx="485" cy="222" r="3.4" /><circle cx="504" cy="192" r="3" /></g>
+      </g>
+    </svg>
+
+    {# The sky and hills fill the whole card ("slice"), cropping the sides on narrow screens. #}
+    <svg class="layer" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice">
+      {# Each time of day has its own sky; only the one matching the hero's class shows. #}
+      <defs>
+        <linearGradient id="mist-fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff0e1" stop-opacity="0" /><stop offset="0.6" stop-color="#fff0e1" stop-opacity="0.22" /><stop offset="1" stop-color="#fff0e1" stop-opacity="0" /></linearGradient>
+      </defs>
+
+      {# Morning: a band of mist over the far hills. #}
+      <g class="only-morning">
+        <rect class="mist" x="0" y="215" width="1200" height="70" />
+      </g>
+
+      {# Evening: the northern lights and a sky full of twinkling stars. #}
+      <g class="only-evening">
+        <defs>
+          <linearGradient id="aurora-colours" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#3ddc97" stop-opacity="0" />
+            <stop offset="0.3" stop-color="#3ddc97" stop-opacity="0.55" />
+            <stop offset="0.65" stop-color="#5eead4" stop-opacity="0.45" />
+            <stop offset="1" stop-color="#3ddc97" stop-opacity="0" />
+          </linearGradient>
+          <filter id="aurora-blur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="9" /></filter>
+        </defs>
+        <path class="aurora" d="M-40 150 C180 70 380 190 600 110 S980 40 1240 120 L1240 160 C1000 90 820 210 600 150 S200 120 -40 190 Z" />
+        <path class="aurora aurora-faint" d="M-40 90 C220 30 420 120 640 60 S1000 10 1240 70 L1240 92 C1000 40 840 140 640 86 S240 64 -40 120 Z" />
+        <g class="stars twinkle">
+          {% for x, y, r, d in [(470,25,1.4,0),(600,40,1.7,1.2),(640,190,1.1,2.1),(720,160,1.2,0.6),(790,20,1.5,1.7),(860,60,1.3,2.6),(890,200,1,0.3),(960,170,1.2,1.4),(1010,100,1.4,2.2),(1070,150,1.2,0.9),(1130,80,1.1,1.9),(1150,40,1.6,0.4),(1180,190,1.3,2.8),(540,140,1.2,1.1),(450,200,1.1,2.4),(980,30,1.2,1.6)] %}<circle cx="{{ x }}" cy="{{ y }}" r="{{ r }}" style="animation-delay: {{ d }}s" />{% endfor %}
+        </g>
+      </g>
+
+      <path class="hills-far" d="M0 300 L120 230 L210 270 L330 190 L450 260 L560 210 L690 280 L820 200 L950 255 L1060 215 L1200 270 L1200 420 L0 420 Z" />
+      <path class="hills-near" d="M0 340 C150 300 260 320 380 300 S640 280 760 310 S1020 290 1200 320 L1200 420 L0 420 Z" />
+      {# Phones see only the middle of this picture and don't get the path, so they get pines here. #}
+      <g class="pines pines-phone">
+        <path d="M455 400 l26 -90 l26 90 z" /><path d="M505 400 l18 -62 l18 62 z" /><path d="M670 400 l24 -84 l24 84 z" /><path d="M715 400 l16 -56 l16 56 z" />
+      </g>
+      <path class="snow-ground" d="M0 385 C200 365 420 380 600 372 S980 360 1200 380 L1200 420 L0 420 Z" />
+    </svg>
+  </div>
+
+  {# The path and its stops always fit the whole width ("meet"). The pines are drawn over the
+     path, so it winds behind them. On phones the path is hidden: the day cards below do its job. #}
+  <svg class="path-layer" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Santa's December, one department at a time">
+    <path class="path" d="M-420 280 C-300 250 -160 410 -20 330 C120 250 220 390 340 320 S520 190 640 250 S830 390 950 300 S1130 190 1230 240 S1430 290 1630 230" />
+    <g class="pines" aria-hidden="true">
+      <path d="M-260 400 l30 -100 l30 100 z" /><path d="M-160 400 l24 -80 l24 80 z" />
+      <path d="M30 400 l34 -110 l34 110 z" /><path d="M250 400 l26 -86 l26 86 z" /><path d="M600 400 l22 -70 l22 70 z" /><path d="M990 400 l30 -100 l30 100 z" /><path d="M1070 400 l36 -120 l36 120 z" /><path d="M1150 400 l26 -86 l26 86 z" />
+      <path d="M1330 400 l28 -94 l28 94 z" /><path d="M1420 400 l22 -72 l22 72 z" />
+    </g>
+    <path class="snow-ground" d="M-600 380 C-300 365 0 390 200 375 S420 380 600 372 S980 360 1200 380 S1600 368 1800 378 L1800 440 L-600 440 Z" aria-hidden="true" />
+
+    {% for d in departments %}
+      {% set x, y = d.point %}
+      <a href="?day={{ d.number }}#departments" data-day-marker="{{ d.number }}" aria-label="{{ d.name }}, {{ d.opens_on.day }} December"
+         class="marker {{ 'is-selected' if d.number == selected }} {{ 'is-today' if d.number == today }} {{ 'is-locked' if not d.open }}">
+        <circle class="marker-halo" cx="{{ x }}" cy="{{ y }}" r="30" />
+        <circle class="marker-dot" cx="{{ x }}" cy="{{ y }}" r="15" />
+        <text class="marker-num" x="{{ x }}" y="{{ y + 5 }}" text-anchor="middle">{{ d.opens_on.day }}</text>
+      </a>
+    {% endfor %}
+
+    {# One label per stop; only the selected stop's label shows. #}
+    {% for d in departments %}
+      {% set x, y = d.point %}
+      {% set lx = x - 190 if x > 980 else x - 66 %}
+      <g class="marker-label {{ 'is-selected' if d.number == selected }}" data-day-label="{{ d.number }}" aria-hidden="true">
+        <rect x="{{ lx }}" y="{{ y - 96 }}" width="210" height="56" rx="16" />
+        <path d="M{{ x - 8 }} {{ y - 40 }} l8 10 l8 -10 z" />
+        <text class="label-kicker" x="{{ lx + 16 }}" y="{{ y - 72 }}">{{ d.opens_on.day }} DEC{% if d.number == today %} · TONIGHT{% elif not d.open %} · OPENS SOON{% endif %}</text>
+        <text class="label-name" x="{{ lx + 16 }}" y="{{ y - 52 }}">{{ d.name }}</text>
+      </g>
+    {% endfor %}
+  </svg>
+
+  <div class="container hero-content">
+    <div class="hero-text">
+      <p class="kicker kicker-light">
+        {{ now.strftime("%A") }} {{ now.day }} {{ now.strftime("%B") }}
+        {#- No sleeps line until a day that counts them arrives. After Christmas Eve the count
+            goes below zero: just the date then. #}
+        {%- if has_sleeps and (sleeps is none or sleeps >= 0) %} ·
+        {% if sleeps is none %}{xxx} sleeps{% elif sleeps == 0 %}It's Christmas Eve!{% elif sleeps == 1 %}1 sleep{% else %}{{ sleeps }} sleeps{% endif %}{% if sleeps != 0 %} until Christmas Eve{% endif %}
+        {%- endif %}
+      </p>
+      <h1>{{ greeting }}, <em>Santa.</em></h1>
+      {# An extra line on Christmas Eve, once the day that adds it arrives. #}
+      {% if greeting_note %}<p class="hero-eve">{{ greeting_note }}</p>{% endif %}
+      {% if christmas_eve %}<p class="hero-eve">{{ christmas_eve }}</p>{% endif %}
+      {# Before 1 December nothing has opened yet (today is 0), and the card says what's first. #}
+      <p class="hero-lead">{% if today %}{{ departments[today - 1].name }} needs attention tonight.{% else %}All quiet at the North Pole, until December.{% endif %}</p>
+    </div>
+    {# This card says what's next. Once every department has opened, it counts the hours to
+       takeoff instead. #}
+    {% if next_up %}
+      <a class="hero-card next-up" href="?day={{ next_up.number }}#departments">
+        <span class="hero-card-label">Next up</span>
+        <span class="next-up-name">{{ next_up.name }}</span>
+        <span class="next-up-when">Opens {{ next_up.opens_on.strftime("%A") }} {{ next_up.opens_on.day }} Dec <i data-lucide="arrow-right"></i></span>
+      </a>
+    {% else %}
+      <div class="hero-card" aria-label="Time until takeoff on Christmas Eve">
+        <p class="hero-card-label">Takeoff in</p>
+        <p class="countdown-units">
+          <b data-unit="days">{{ data.countdown.days }}</b> days
+          <b data-unit="hours">{{ "%02d" | format(data.countdown.hours) }}</b> hrs
+          <b data-unit="minutes">{{ "%02d" | format(data.countdown.minutes) }}</b> min
+        </p>
+      </div>
+    {% endif %}
+  </div>
+</section>

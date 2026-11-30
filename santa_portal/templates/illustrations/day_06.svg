@@ -1,0 +1,21 @@
+{# 6 Sleigh loading: old weighing scales, a heavy sack against one present. #}
+<symbol id="art-day_06" viewBox="0 0 240 240">
+  <circle cx="120" cy="124" r="96" fill="#ead8bf" />
+  <rect x="86" y="182" width="68" height="14" rx="7" fill="#7f1d1d" />
+  <rect x="116" y="74" width="8" height="110" fill="#8a5a00" />
+  <circle cx="120" cy="72" r="8" fill="#e0a83a" />
+  <g transform="rotate(-9 120 76)">
+    <rect x="50" y="72" width="140" height="8" rx="4" fill="#e0a83a" />
+  </g>
+  <!-- Left pan sits lower: the sack is heavier. -->
+  <path d="M58 87 L38 148 M58 87 L82 148" stroke="#8a5a00" stroke-width="2" />
+  <path d="M30 148 Q58 166 88 148 Z" fill="#e0a83a" />
+  <path d="M42 148 C36 124 44 108 58 104 C72 108 80 124 74 148 Z" fill="#b91c1c" />
+  <path d="M50 108 Q58 100 66 108" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round" />
+  <path d="M183 65 L162 124 M183 65 L204 124" stroke="#8a5a00" stroke-width="2" />
+  <path d="M154 124 Q183 140 212 124 Z" fill="#e0a83a" />
+  <rect x="170" y="100" width="28" height="24" rx="3" fill="#14432a" />
+  <rect x="181" y="100" width="6" height="24" fill="#f2c14e" />
+  <circle class="sparkle" cx="196" cy="168" r="4" fill="#14432a" />
+  <path class="sparkle" d="M42 70 h10 M47 65 v10" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+</symbol>

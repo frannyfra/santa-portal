@@ -1,0 +1,15 @@
+{# 10 Route map: a folded map, a dotted route and a pin. #}
+<symbol id="art-day_10" viewBox="0 0 240 240">
+  <circle cx="120" cy="124" r="96" fill="#ead8bf" />
+  <path d="M48 74 L96 62 L96 182 L48 194 Z" fill="#fbf3e4" />
+  <path d="M96 62 L144 74 L144 194 L96 182 Z" fill="#efe2c9" />
+  <path d="M144 74 L192 62 L192 182 L144 194 Z" fill="#fbf3e4" />
+  <path d="M60 100 c10 -8 22 -4 24 4 c2 8 -8 12 -16 10 c-6 -2 -12 -8 -8 -14 Z" fill="#cfe0c9" />
+  <path d="M152 140 c12 -6 26 0 28 10 c2 10 -12 16 -22 12 c-8 -4 -12 -16 -6 -22 Z" fill="#cfe0c9" />
+  <path d="M64 168 C80 138 104 152 114 124 S146 98 168 92" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 10" />
+  <circle cx="64" cy="168" r="7" fill="#14432a" />
+  <path d="M168 100 C158 88 156 80 156 74 A12 12 0 0 1 180 74 C180 80 178 88 168 100 Z" fill="#b91c1c" />
+  <circle cx="168" cy="74" r="4.5" fill="#fbf3e4" />
+  <circle class="sparkle" cx="200" cy="120" r="4" fill="#14432a" />
+  <path class="sparkle" d="M40 60 h10 M45 55 v10" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+</symbol>

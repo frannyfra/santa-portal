@@ -1,0 +1,22 @@
+{# 7 Reindeer: a friendly face, antlers and a glowing nose. #}
+<symbol id="art-day_07" viewBox="0 0 240 240">
+  <circle cx="120" cy="124" r="96" fill="#ead8bf" />
+  <g fill="none" stroke="#7a4a2a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 98 C90 80 82 66 70 46" /><path d="M86 74 L64 72" /><path d="M78 60 L88 42" />
+    <path d="M140 98 C150 80 158 66 170 46" /><path d="M154 74 L176 72" /><path d="M162 60 L152 42" />
+  </g>
+  <ellipse cx="74" cy="122" rx="20" ry="10" fill="#9a6440" transform="rotate(-25 74 122)" />
+  <ellipse cx="166" cy="122" rx="20" ry="10" fill="#9a6440" transform="rotate(25 166 122)" />
+  <ellipse cx="120" cy="140" rx="42" ry="48" fill="#9a6440" />
+  <ellipse cx="120" cy="170" rx="28" ry="21" fill="#d4a679" />
+  <circle cx="103" cy="132" r="5.5" fill="#1c1917" />
+  <circle cx="137" cy="132" r="5.5" fill="#1c1917" />
+  <circle cx="105" cy="130" r="1.8" fill="#fbf3e4" />
+  <circle cx="139" cy="130" r="1.8" fill="#fbf3e4" />
+  <circle cx="120" cy="162" r="24" fill="url(#nose-glow)" />
+  <circle cx="120" cy="162" r="11" fill="#dc2626" />
+  <circle cx="116" cy="158" r="3" fill="#fca5a5" />
+  <path d="M112 180 q8 6 16 0" fill="none" stroke="#7a4a2a" stroke-width="3" stroke-linecap="round" />
+  <circle class="sparkle" cx="46" cy="160" r="4" fill="#14432a" />
+  <path class="sparkle" d="M190 160 h10 M195 155 v10" stroke="#b91c1c" stroke-width="3" stroke-linecap="round" />
+</symbol>
