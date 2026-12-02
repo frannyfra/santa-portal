@@ -8,5 +8,9 @@ def greeting(hour: int) -> str:
     - 12 to 17 (noon until just before 6pm): "Good afternoon"
     - the rest of the time (6pm, through midnight, until just before 5am): "Good evening"
     """
-    # The front desk elf only got as far as the evening, and didn't quite finish that.
-    return "Good " + evening
+    if 5 <= hour <= 11:
+        return "Good morning"
+    elif 12 <= hour <= 17:
+        return "Good afternoon"
+    else:
+        return "Good evening"
