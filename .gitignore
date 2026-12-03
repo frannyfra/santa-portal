@@ -3,8 +3,7 @@ venv/
 __pycache__/
 .pytest_cache/
 
-# Each day is added on the evening before it opens, with: git add -f day_NN
-day_02/
+# Each day is released the evening before it opens: delete its line below, then commit it.
 day_03/
 day_04/
 day_05/
