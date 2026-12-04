@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Mail room · Santa portal{% endblock %}
+
+{% block content %}
+  <a class="back" href="{{ url_for('portal.home') }}"><i data-lucide="arrow-left"></i> Home</a>
+  <section class="page-head">
+    <p class="eyebrow">Department · Day 2</p>
+    <h1>Letters to Santa</h1>
+    <p class="lead">Every letter goes through the sorting machine, and every wish on it is counted.</p>
+  </section>
+
+  <div class="stats">
+    <div class="stat-card"><p class="stat-number">{{ letters | length }}</p><p class="muted">letters this year</p></div>
+    <div class="stat-card"><p class="stat-number">{{ wishes | length }}</p><p class="muted">wishes sorted</p></div>
+  </div>
+
+  {% if problem %}
+    <section class="card letters" aria-labelledby="machine-title">
+      <h2 id="machine-title"><i data-lucide="triangle-alert"></i> The sorting machine won't start</h2>
+      <p class="crash-note">{{ problem }}</p>
+    </section>
+  {% else %}
+    <section class="card wishes" aria-labelledby="wishes-title">
+      <h2 id="wishes-title"><i data-lucide="bar-chart-3"></i> Wishes this year</h2>
+      <ol class="wish-bars">
+        {% for wish, how_many in counted %}
+          <li>
+            <span class="wish-name">{{ wish }}</span>
+            <span class="wish-bar" style="--share: {{ (how_many / counted[0][1] * 100) | round }}%"></span>
+            <span class="wish-count">{{ how_many }}</span>
+          </li>
+        {% endfor %}
+      </ol>
+    </section>
+  {% endif %}
+{% endblock %}
