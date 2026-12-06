@@ -4,7 +4,6 @@ __pycache__/
 .pytest_cache/
 
 # Each day is released the evening before it opens: delete its line below, then commit it.
-day_03/
 day_04/
 day_05/
 day_06/
